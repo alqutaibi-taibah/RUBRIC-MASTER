@@ -1,0 +1,366 @@
+/* src/App.css */
+/* Design: clean institutional, readable, professional — academic tool aesthetic */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue:      #1a4f8a;
+  --blue-mid:  #2463b0;
+  --blue-light:#deeaf8;
+  --blue-pale: #f0f6ff;
+  --green:     #0f6e56;
+  --green-pale:#e1f5ee;
+  --amber:     #854f0b;
+  --amber-pale:#faeeda;
+  --red:       #a32d2d;
+  --red-pale:  #fcebeb;
+  --border:    #d8dde5;
+  --border-strong: #b0b8c6;
+  --surface:   #ffffff;
+  --surface2:  #f5f7fa;
+  --surface3:  #eef1f6;
+  --text:      #1a1f2e;
+  --text-mid:  #4a5568;
+  --text-soft: #8896aa;
+  --radius:    8px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow:    0 2px 8px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.05);
+}
+
+body {
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  background: var(--surface2);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── Shell ── */
+.app-shell { display: flex; flex-direction: column; min-height: 100vh; }
+
+.app-main { flex: 1; max-width: 1400px; margin: 0 auto; width: 100%; padding: 24px 20px; }
+
+/* ── Navbar ── */
+.navbar {
+  background: var(--blue);
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 24px;
+  height: 56px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.navbar-brand { display: flex; align-items: center; gap: 10px; }
+.brand-icon { opacity: 0.9; }
+.brand-text { display: flex; flex-direction: column; }
+.brand-name { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.brand-sub { font-size: 11px; opacity: 0.65; font-family: 'IBM Plex Mono', monospace; }
+
+.navbar-nav { display: flex; gap: 2px; margin-left: 16px; }
+
+.nav-btn {
+  display: flex; align-items: center; gap: 7px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: rgba(255,255,255,0.75);
+  font-family: inherit; font-size: 13px; font-weight: 500;
+  cursor: pointer;
+  transition: all .15s;
+}
+.nav-btn:hover { background: rgba(255,255,255,0.12); color: white; }
+.nav-btn.active { background: rgba(255,255,255,0.2); color: white; }
+
+.navbar-student { margin-left: auto; }
+.student-chip { display: flex; align-items: center; gap: 8px; }
+.chip-avatar {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(255,255,255,0.25);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600;
+}
+.chip-name { font-size: 13px; opacity: 0.85; }
+
+/* ── Shared view ── */
+.view-content { max-width: 1360px; margin: 0 auto; }
+
+/* ── Cards ── */
+.add-student-card, .student-header-card, .summary-header-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 14px; }
+
+/* ── Roster ── */
+.roster-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 12px; }
+
+.field-label { display: block; font-size: 12px; font-weight: 500; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+
+.course-tabs { display: flex; gap: 6px; margin-bottom: 6px; }
+.course-tab {
+  padding: 5px 16px; border-radius: 6px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text-mid); font-size: 13px; font-weight: 500;
+  cursor: pointer; font-family: inherit; transition: all .15s;
+}
+.course-tab:hover { border-color: var(--blue-mid); color: var(--blue-mid); }
+.course-tab.active { background: var(--blue); border-color: var(--blue); color: white; }
+.course-subtitle { font-size: 12px; color: var(--text-soft); }
+
+.export-row { display: flex; gap: 8px; align-items: center; }
+
+.add-form { }
+.form-row { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+.field { display: flex; flex-direction: column; flex: 1; min-width: 160px; }
+.field-sm { flex: 0 0 140px; }
+.input {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: inherit; font-size: 13px;
+  color: var(--text);
+  background: var(--surface);
+  transition: border-color .15s;
+  width: 100%;
+}
+.input:focus { outline: none; border-color: var(--blue-mid); box-shadow: 0 0 0 3px rgba(36,99,176,0.1); }
+.input-inline { margin-right: 8px; }
+.input-sm { padding: 6px 10px; font-size: 12px; }
+.err-msg { font-size: 12px; color: var(--red); margin-top: 6px; }
+
+.empty-state { text-align: center; padding: 48px 20px; color: var(--text-soft); display: flex; flex-direction: column; align-items: center; gap: 12px; }
+
+.student-list { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
+.list-header { padding: 12px 20px; font-size: 12px; color: var(--text-soft); border-bottom: 1px solid var(--border); background: var(--surface2); }
+
+.student-row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 20px; border-bottom: 1px solid var(--border);
+  cursor: pointer; transition: background .12s;
+}
+.student-row:last-child { border-bottom: none; }
+.student-row:hover { background: var(--blue-pale); }
+
+.student-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--blue-light); color: var(--blue);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 600; font-size: 15px; flex-shrink: 0;
+}
+.student-avatar-lg { width: 44px; height: 44px; font-size: 18px; }
+.student-info { flex: 1; }
+.student-name { font-size: 14px; font-weight: 500; }
+.student-name-lg { font-size: 17px; font-weight: 600; }
+.student-meta { display: flex; gap: 12px; font-size: 12px; color: var(--text-soft); margin-top: 2px; }
+.student-actions { display: flex; gap: 6px; align-items: center; }
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 16px; border-radius: var(--radius);
+  border: 1px solid var(--border);
+  font-family: inherit; font-size: 13px; font-weight: 500;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn-primary { background: var(--blue); border-color: var(--blue); color: white; }
+.btn-primary:hover { background: var(--blue-mid); border-color: var(--blue-mid); }
+.btn-ghost { background: transparent; color: var(--text-mid); }
+.btn-ghost:hover { background: var(--surface3); border-color: var(--border-strong); }
+.btn-danger:hover { background: var(--red-pale); border-color: var(--red); color: var(--red); }
+.btn-sm { padding: 4px 10px; font-size: 12px; }
+.edit-btn { margin-left: auto; }
+
+/* ── Scoring layout ── */
+.scoring-layout { display: grid; grid-template-columns: 180px 1fr 240px; gap: 16px; align-items: start; }
+
+/* Session sidebar */
+.session-sidebar {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  overflow: hidden; box-shadow: var(--shadow-sm); position: sticky; top: 72px;
+}
+.sidebar-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 14px; border-bottom: 1px solid var(--border);
+  background: var(--surface2);
+}
+.sidebar-title { font-size: 12px; font-weight: 600; color: var(--text-mid); text-transform: uppercase; letter-spacing: 0.04em; }
+
+.session-list { max-height: 60vh; overflow-y: auto; }
+.session-item { padding: 10px 14px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background .12s; }
+.session-item:last-child { border-bottom: none; }
+.session-item:hover { background: var(--blue-pale); }
+.session-item.active { background: var(--blue-light); border-left: 3px solid var(--blue); }
+.session-item-top { display: flex; align-items: center; justify-content: space-between; }
+.session-num { font-size: 13px; font-weight: 500; }
+.session-date { font-size: 11px; color: var(--text-soft); margin-top: 2px; font-family: 'IBM Plex Mono', monospace; }
+.delete-session-btn { background: none; border: none; color: var(--text-soft); cursor: pointer; font-size: 16px; line-height: 1; padding: 0 2px; }
+.delete-session-btn:hover { color: var(--red); }
+
+.session-progress { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+.progress-label { font-size: 10px; color: var(--text-soft); font-family: 'IBM Plex Mono', monospace; white-space: nowrap; }
+
+.progress-bar-bg { flex: 1; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.progress-bar-fill { height: 100%; border-radius: 2px; transition: width .3s; }
+.progress-bar-fill.wide { height: 6px; }
+.mt4 { margin-top: 4px; }
+
+/* Main scoring area */
+.scoring-main { display: flex; flex-direction: column; gap: 14px; }
+
+.student-header-info { display: flex; align-items: center; gap: 14px; }
+
+.edit-name-form { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+.session-meta-row { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+
+/* Tool tabs */
+.tool-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tool-tab {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 14px; border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface); color: var(--text-mid);
+  font-family: inherit; font-size: 13px; font-weight: 500;
+  cursor: pointer; transition: all .15s;
+}
+.tool-tab:hover { border-color: var(--blue-mid); color: var(--blue); }
+.tool-tab.active { background: var(--blue); border-color: var(--blue); color: white; }
+.tab-badge {
+  font-size: 11px; padding: 1px 7px; border-radius: 10px;
+  background: rgba(0,0,0,0.08); font-family: 'IBM Plex Mono', monospace;
+}
+.tab-badge.partial { background: var(--amber-pale); color: var(--amber); }
+.tab-badge.complete { background: var(--green-pale); color: var(--green); }
+
+.tool-info-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.tool-full-label { font-size: 13px; font-weight: 600; color: var(--text); }
+.tool-weight-badge { font-size: 12px; padding: 3px 10px; border-radius: 10px; background: var(--blue-light); color: var(--blue); font-weight: 500; }
+
+/* Criteria */
+.criteria-area { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px; box-shadow: var(--shadow-sm); }
+
+.criterion-card {
+  border: 1px solid var(--border); border-radius: var(--radius); padding: 14px;
+  margin-bottom: 10px; background: var(--surface2); transition: border-color .15s;
+}
+.criterion-card:last-child { margin-bottom: 0; }
+.criterion-card.scored { border-color: var(--blue-mid); background: var(--blue-pale); }
+
+.criterion-head { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 10px; gap: 12px; }
+.criterion-name { font-size: 13px; font-weight: 500; color: var(--text); }
+.criterion-meta { display: flex; gap: 10px; flex-shrink: 0; }
+.crit-weight, .crit-clos { font-size: 11px; color: var(--text-soft); white-space: nowrap; }
+.crit-clos { font-family: 'IBM Plex Mono', monospace; }
+
+.level-buttons { display: flex; gap: 5px; flex-wrap: wrap; }
+.level-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  padding: 5px 10px; border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface); color: var(--text-mid);
+  font-family: inherit; cursor: pointer; transition: all .12s;
+  min-width: 100px;
+}
+.level-btn:hover { border-color: var(--border-strong); background: var(--surface3); }
+.level-btn.selected { font-weight: 500; }
+.level-name { font-size: 12px; font-weight: inherit; }
+.level-range { font-size: 10px; opacity: 0.7; font-family: 'IBM Plex Mono', monospace; }
+.crit-earned { font-size: 11px; color: var(--text-soft); margin-top: 8px; }
+
+/* Notes */
+.notes-area { }
+.textarea {
+  width: 100%; padding: 10px 12px;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  font-family: inherit; font-size: 13px; color: var(--text);
+  background: var(--surface); resize: vertical;
+}
+.textarea:focus { outline: none; border-color: var(--blue-mid); }
+
+/* CLO sidebar */
+.clo-sidebar {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  overflow: hidden; box-shadow: var(--shadow-sm); position: sticky; top: 72px;
+}
+
+.session-score-banner { padding: 16px 14px; border-bottom: 1px solid var(--border); background: var(--surface2); }
+.score-total { font-size: 28px; font-weight: 600; font-family: 'IBM Plex Mono', monospace; line-height: 1; }
+.score-max { font-size: 16px; font-weight: 400; color: var(--text-soft); }
+.score-pct { font-size: 12px; color: var(--text-soft); margin: 4px 0 8px; }
+.score-progress .progress-bar-bg { margin-top: 6px; }
+
+.clo-result-card { padding: 12px 14px; border-bottom: 1px solid var(--border); border-left: 3px solid transparent; }
+.clo-result-card:last-child { border-bottom: none; }
+.clo-result-top { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; flex-wrap: wrap; }
+.clo-result-num { font-size: 12px; font-weight: 600; font-family: 'IBM Plex Mono', monospace; }
+.clo-result-plos { font-size: 11px; color: var(--text-soft); }
+.clo-status-badge { font-size: 10px; padding: 1px 7px; border-radius: 10px; font-weight: 500; margin-left: auto; }
+.clo-result-marks { font-size: 13px; font-weight: 500; margin-bottom: 5px; }
+.clo-result-marks span { font-weight: 400; color: var(--text-soft); }
+.clo-desc { font-size: 10px; color: var(--text-soft); margin-top: 4px; line-height: 1.4; }
+
+/* ── Semester summary ── */
+.summary-header-card { display: flex; align-items: center; gap: 14px; }
+
+.semester-banner {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;
+  margin-bottom: 20px;
+}
+.sem-stat {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: 16px 20px; box-shadow: var(--shadow-sm);
+}
+.sem-stat-val { font-size: 30px; font-weight: 600; font-family: 'IBM Plex Mono', monospace; line-height: 1.1; }
+.sem-stat-label { font-size: 12px; color: var(--text-soft); margin-top: 4px; line-height: 1.4; }
+
+.summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.summary-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); }
+.section-title { font-size: 13px; font-weight: 600; color: var(--text-mid); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 14px; }
+
+.clo-summary-list { display: flex; flex-direction: column; gap: 10px; }
+.clo-summary-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface2); }
+.clo-summary-left { display: flex; flex-direction: column; gap: 4px; align-items: center; flex-shrink: 0; }
+.clo-sum-badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 6px; font-family: 'IBM Plex Mono', monospace; }
+.clo-sum-plos { font-size: 10px; color: var(--text-soft); }
+.clo-summary-center { flex: 1; }
+.clo-sum-desc { font-size: 12px; color: var(--text-mid); line-height: 1.4; }
+.clo-summary-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+.clo-sum-marks { font-size: 14px; font-weight: 600; font-family: 'IBM Plex Mono', monospace; }
+.clo-sum-max { font-size: 11px; font-weight: 400; color: var(--text-soft); }
+
+/* Session table */
+.session-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.session-table th { font-size: 11px; font-weight: 600; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.04em; padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+.session-table td { padding: 10px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.session-table-row:hover td { background: var(--blue-pale); }
+.session-table-total td { padding: 10px 10px; border-top: 2px solid var(--border); background: var(--surface2); }
+.topic-cell { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-mid); }
+.sess-num-pill { font-size: 11px; padding: 2px 8px; border-radius: 10px; background: var(--blue-light); color: var(--blue); font-family: 'IBM Plex Mono', monospace; font-weight: 500; }
+
+/* ── Responsive ── */
+@media (max-width: 1100px) {
+  .scoring-layout { grid-template-columns: 160px 1fr; }
+  .clo-sidebar { display: none; }
+  .summary-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .scoring-layout { grid-template-columns: 1fr; }
+  .session-sidebar { position: static; }
+  .navbar { padding: 0 14px; gap: 12px; }
+  .brand-sub { display: none; }
+  .nav-btn span { display: none; }
+}
